@@ -144,6 +144,10 @@ const D=__DADOS__, O=__O__;
 const st={gr:'todos',fg:new Set(),sg:new Set(),br:new Set(),sd:false,op:true,ev:false,bl:new Set()};
 const CHB='ativos-bloco-'+document.title; try{const v=JSON.parse(localStorage.getItem(CHB)||'[]'); st.bl=new Set((Array.isArray(v)?v:(v?[v]:[])).map(Number).filter(Boolean))}catch(e){}
 function guardaBl(){try{localStorage.setItem(CHB,JSON.stringify([...st.bl]))}catch(_){}}
+// filtros guardados no aparelho (bairros, segmentos, força, grupo e botões), para continuarem ao reabrir a página
+const CHF='ativos-filtros-'+document.title;
+try{const f=JSON.parse(localStorage.getItem(CHF)||'null'); if(f){ if(typeof f.gr==='string') st.gr=f.gr; ['fg','sg','br'].forEach(k=>{if(Array.isArray(f[k])) st[k]=new Set(f[k])}); ['sd','op','ev'].forEach(k=>{if(typeof f[k]==='boolean') st[k]=f[k]}) }}catch(e){}
+function guardaF(){try{localStorage.setItem(CHF,JSON.stringify({gr:st.gr,fg:[...st.fg],sg:[...st.sg],br:[...st.br],sd:st.sd,op:st.op,ev:st.ev}))}catch(_){}}
 const CHAVE='ativos-visitas-'+document.title;
 let VL={}; try{VL=JSON.parse(localStorage.getItem(CHAVE)||'{}')||{}}catch(e){VL={}}
 function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify(VL))}catch(e){}}
@@ -169,20 +173,20 @@ function pintar(d){const v=visita(d), el=document.getElementById('c'+d.p); el.cl
  const s=el.querySelector('.selo'), b=el.querySelector('.marcar'), sel=el.querySelector('select');
  s.textContent=v?('✓ Visitada'+(v.d?' em '+v.d:'')+(v.planilha?' (planilha)':'')):''; b.hidden=!(v&&!v.planilha); sel.value=v?(v.r||''):sel.value;
  if(map&&mk[d.p]) mk[d.p].setIcon(icone(d));}
-function aplicar(){
+function aplicar(){ guardaF();
  const pts=[O]; let n=0;
  D.forEach(d=>{const v=vis(d); document.getElementById('c'+d.p).hidden=!v; n+=v;
   if(map){ if(v){mk[d.p].addTo(map); if(d.pl) pts.push([d.la,d.lo]);} else map.removeLayer(mk[d.p]); }});
  document.querySelectorAll('section.bloco').forEach(s=>{s.hidden=!s.querySelector('article:not([hidden])')});
  document.getElementById('tot').textContent=n; document.getElementById('nvis').textContent=D.filter(d=>d.pl&&visita(d)).length; document.getElementById('vazio').style.display=n?'none':'block';
- if(map){ linha.setLatLngs(pts); const b=D.filter(vis).map(d=>[d.la,d.lo]); if(!st.bl.size) b.push(O); if(b.length>1) map.fitBounds(b,{padding:[20,20],maxZoom:15,animate:false}); }
+ if(map){ linha.setLatLngs(pts); const b=D.filter(vis).map(d=>[d.la,d.lo]); if(!st.bl.size&&!st.br.size) b.push(O); if(b.length>1) map.fitBounds(b,{padding:[20,20],maxZoom:15,animate:false}); }
  document.getElementById('gr').value=st.gr;
  document.querySelectorAll('[data-sg]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.sg===''?st.sg.size===0:st.sg.has(c.dataset.sg)));
  document.querySelectorAll('[data-br]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.br===''?st.br.size===0:st.br.has(c.dataset.br)));
  document.querySelectorAll('[data-fg]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.fg===''?st.fg.size===0:st.fg.has(c.dataset.fg)));
  document.querySelectorAll('[data-bk]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.bk===''?st.bl.size===0:st.bl.has(+c.dataset.bk)));
  document.getElementById('bl').value=st.bl.size===0?'0':(st.bl.size===1?String([...st.bl][0]):'v');
- document.getElementById('blv').textContent=st.bl.size>1?st.bl.size+' blocos escolhidos · ':'';
+ document.getElementById('blv').textContent=(st.bl.size>1?st.bl.size+' blocos escolhidos · ':'')+(st.br.size?'Bairros: '+[...st.br].join(', ')+' · ':'');
  const nf=(st.sg.size>0?st.sg.size:0)+(st.bl.size>1?st.bl.size:0)+st.br.size+st.fg.size+st.sd+(!st.op)+st.ev; document.getElementById('nf').textContent=nf?'('+nf+')':'';
  document.getElementById('sd').setAttribute('aria-pressed',st.sd); document.getElementById('op').setAttribute('aria-pressed',st.op); document.getElementById('ev').setAttribute('aria-pressed',st.ev);
 }
