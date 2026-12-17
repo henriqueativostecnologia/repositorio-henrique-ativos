@@ -162,7 +162,7 @@ Faixas: **Fraco** abaixo de 40 · **Médio** 40 a 69 · **Forte** 70+. Fraco e M
 * **Barra fixa:** Com/sem site · Bloco (lembrado no aparelho) · Filtros · "Mostrando X lojas · Y de Z planejadas visitadas".
 * **Botão Guia (cabeçalho):** cenários e ofertas, força no Google, cores, alertas, rota e o que fazer depois da visita.
 * **Painel Filtros:** Só ficha sem dono · Mostrar opcionais · Esconder visitadas · Copiar visitas · Força no Google (Fraco/Médio/Forte) · Segmentos (vários) · Bairros (vários).
-* **Mapa:** fundo embutido (OpenStreetMap), linha tracejada da rota, ponto "Saída", zoom de 13 a 16.
+* **Mapa:** fundo embutido (OpenStreetMap), linha tracejada da rota, ponto "Saída", zoom de 12 (ou o menor em que o fundo cobre a tela) a 16; no topo, seletores de Blocos e de Bairros com caixinhas (aceitam mais de um), ficam guardados no aparelho e o mapa vai até as lojas escolhidas.
 * **Por bloco:** nome dos bairros, planejadas, opcionais, km em linha reta e botão "Abrir rota do bloco no Maps".
 
 ## Exceções

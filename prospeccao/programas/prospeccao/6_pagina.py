@@ -45,11 +45,11 @@ header h1{margin:0;font-size:1.3rem}header p{margin:4px 0 0;font-size:.85rem;opa
 main{max-width:1400px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
 .layout{display:grid;gap:16px}.col-lista{min-width:0;max-width:720px}
 @media (min-width:900px){.layout{grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr)}.col-mapa{position:sticky;top:58px;align-self:start}#mapa{height:calc(100vh - 110px)!important}}
-.barra{position:sticky;top:0;z-index:1000;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--linha);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.barra{position:sticky;top:0;z-index:1200;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--linha);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .barra .resumo{flex-basis:100%;font-size:.8rem}@media (min-width:900px){.barra .resumo{flex-basis:auto}}
 .barra .abre{border:1px solid var(--tinta);background:var(--tinta);color:var(--bg);border-radius:999px;padding:7px 14px;font:700 .88rem system-ui,sans-serif;cursor:pointer;min-height:44px}
-.bloco-sel{display:inline-flex;align-items:center;gap:6px;font:700 .88rem system-ui,sans-serif}.bloco-sel select{font:600 .9rem system-ui,sans-serif;padding:7px 8px;border:1px solid var(--tinta);border-radius:999px;background:var(--papel);color:var(--tinta);min-height:44px;max-width:34vw}
-@media (max-width:899px){.bloco-sel .rot{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.barra{gap:6px}.bloco-sel select{font-size:.82rem;padding:7px 4px}.barra .abre{padding:7px 11px}}
+.blwrap{position:relative}.blbtn{font:600 .9rem system-ui,sans-serif;padding:7px 26px 7px 12px;border:1px solid var(--tinta);border-radius:999px;background:var(--papel);color:var(--tinta);min-height:44px;max-width:40vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;position:relative}.blbtn::after{content:"";position:absolute;right:11px;top:50%;margin-top:-3px;border:5px solid transparent;border-top-color:currentColor}.blmenu{position:fixed;top:120px;left:12px;right:12px;margin:0 auto;z-index:1100;background:var(--papel);color:var(--tinta);border:1px solid var(--linha);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);max-width:420px;max-height:60vh;overflow:auto;padding:6px 0}.blitem{display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:44px;font:500 .92rem system-ui,sans-serif;cursor:pointer;border-bottom:1px solid var(--linha)}.blitem input{width:20px;height:20px;flex:none;accent-color:var(--tinta)}.bltodos{font-weight:700}.blpronto{position:sticky;bottom:0;display:block;width:calc(100% - 20px);margin:8px 10px 4px;min-height:44px;border:0;border-radius:999px;background:var(--tinta);color:var(--bg);font:700 .92rem system-ui,sans-serif;cursor:pointer}.bloco-sel{display:inline-flex;align-items:center;gap:6px;font:700 .88rem system-ui,sans-serif}.bloco-sel select{font:600 .9rem system-ui,sans-serif;padding:7px 8px;border:1px solid var(--tinta);border-radius:999px;background:var(--papel);color:var(--tinta);min-height:44px;max-width:34vw}
+@media (max-width:899px){.bloco-sel .rot{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.barra{gap:6px}.bloco-sel select{font-size:.82rem;padding:7px 4px}.barra .abre{padding:7px 11px}.blbtn{font-size:.82rem;padding:7px 22px 7px 10px;max-width:30vw}}
 #guia{padding:10px 0;border-bottom:1px solid var(--linha);max-height:65vh;overflow:auto;font-size:.9rem}.guia-l{margin:4px 0 8px;padding-left:20px}.guia-l li{margin:3px 0}.guia-p{margin:4px 0 8px}.pt{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 4px 0 2px;vertical-align:-1px}
 .topo{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.guia-bt{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--bg);background:transparent;color:var(--bg);font:700 .9rem system-ui,sans-serif;cursor:pointer}
 #painel{padding:10px 0;border-bottom:1px solid var(--linha);max-height:60vh;overflow:auto}#painel .titulo,#guia .titulo{font-size:.78rem;font-weight:700;color:var(--suave);margin:6px 0 4px;text-transform:uppercase;letter-spacing:.04em}
@@ -92,7 +92,7 @@ section.bloco{scroll-margin-top:70px}
 </style></head><body>
 <header><div class="topo"><h1>Roteiro de visitas · __TITULO__</h1><button type="button" class="guia-bt" id="abreguia" aria-expanded="false" aria-controls="guia">Guia</button></div><p>__NPL__ planejadas · __NOP__ opcionais · __NB__ blocos · saída: __SAIDA__</p></header>
 <main>
-<div class="barra"><label class="bloco-sel"><span class="rot">Grupo</span> <select id="gr" aria-label="Grupo"><option value="todos">Com/sem site</option><option value="com site">Com site</option><option value="sem site">Sem site</option></select></label><label class="bloco-sel"><span class="rot">Bloco</span> <select id="bl" aria-label="Mostrar só um bloco">__BLOPT__</select></label><button type="button" class="abre" id="abre" aria-expanded="false" aria-controls="painel">Filtros <span id="nf"></span></button><span class="resumo">Mostrando <b id="tot"></b> lojas · <b id="nvis">0</b> de __NPL__ planejadas visitadas</span></div>
+<div class="barra"><label class="bloco-sel"><span class="rot">Grupo</span> <select id="gr" aria-label="Grupo"><option value="todos">Site: todos</option><option value="com site">Com site</option><option value="sem site">Sem site</option></select></label><div class="bloco-sel blwrap"><button type="button" id="bl" class="blbtn" aria-haspopup="true" aria-expanded="false" aria-controls="blmenu">Blocos</button><div id="blmenu" class="blmenu" role="group" aria-label="Escolher blocos" hidden><label class="blitem bltodos"><input type="checkbox" data-bm="0"> Todos os blocos</label>__BLOPT__<button type="button" class="blpronto" id="blpronto">Pronto</button></div></div><div class="bloco-sel blwrap"><button type="button" id="bb" class="blbtn" aria-haspopup="true" aria-expanded="false" aria-controls="bbmenu">Bairros</button><div id="bbmenu" class="blmenu" role="group" aria-label="Escolher bairros" hidden><label class="blitem bltodos"><input type="checkbox" data-bbm=""> Todos os bairros</label>__BBOPT__<button type="button" class="blpronto" id="bbpronto">Pronto</button></div></div><button type="button" class="abre" id="abre" aria-expanded="false" aria-controls="painel">Filtros <span id="nf"></span></button><span class="resumo"><b id="blv"></b> Mostrando <b id="tot"></b> lojas · <b id="nvis">0</b> de __NPL__ planejadas visitadas</span></div>
 <div id="guia" hidden>
 <div class="titulo">Cenários: o que oferecer</div>
 <ul class="guia-l">
@@ -125,6 +125,8 @@ section.bloco{scroll-margin-top:70px}
  <div class="linha" role="group" aria-label="Força no Google"><button class="chip" data-fg="" aria-pressed="true">Todas</button><button class="chip" data-fg="Fraco" aria-pressed="false">Fraco</button><button class="chip" data-fg="Médio" aria-pressed="false">Médio</button><button class="chip" data-fg="Forte" aria-pressed="false">Forte</button></div>
 <div class="titulo">Segmentos (toque em mais de um para juntar)</div>
  <div class="linha" role="group" aria-label="Segmento"><button class="chip" data-sg="" aria-pressed="true">Todos os segmentos</button>__SEGS__</div>
+<div class="titulo">Blocos (toque em mais de um para juntar)</div>
+ <div class="linha" role="group" aria-label="Bloco"><button class="chip" data-bk="" aria-pressed="true">Todos os blocos</button>__BLCHIPS__</div>
 <div class="titulo">Bairros (toque em mais de um para juntar)</div>
  <div class="linha" role="group" aria-label="Bairro"><button class="chip" data-br="" aria-pressed="true">Todos os bairros</button>__BAIRROS__</div>
 <div id="copiado" hidden></div>
@@ -139,8 +141,14 @@ __BLOCOS__
 <script>__LEAFLET_JS__</script>
 <script>
 const D=__DADOS__, O=__O__;
-const st={gr:'todos',fg:new Set(),sg:new Set(),br:new Set(),sd:false,op:true,ev:false,bl:0};
-const CHB='ativos-bloco-'+document.title; try{st.bl=+(localStorage.getItem(CHB)||0)||0}catch(e){}
+const ROTN=__ROTN__;
+const st={gr:'todos',fg:new Set(),sg:new Set(),br:new Set(),sd:false,op:true,ev:false,bl:new Set()};
+const CHB='ativos-bloco-'+document.title; try{const v=JSON.parse(localStorage.getItem(CHB)||'[]'); st.bl=new Set((Array.isArray(v)?v:(v?[v]:[])).map(Number).filter(Boolean))}catch(e){}
+function guardaBl(){try{localStorage.setItem(CHB,JSON.stringify([...st.bl]))}catch(_){}}
+// filtros guardados no aparelho (bairros, segmentos, força, grupo e botões), para continuarem ao reabrir a página
+const CHF='ativos-filtros-'+document.title;
+try{const f=JSON.parse(localStorage.getItem(CHF)||'null'); if(f){ if(typeof f.gr==='string') st.gr=f.gr; ['fg','sg','br'].forEach(k=>{if(Array.isArray(f[k])) st[k]=new Set(f[k])}); ['sd','op','ev'].forEach(k=>{if(typeof f[k]==='boolean') st[k]=f[k]}) }}catch(e){}
+function guardaF(){try{localStorage.setItem(CHF,JSON.stringify({gr:st.gr,fg:[...st.fg],sg:[...st.sg],br:[...st.br],sd:st.sd,op:st.op,ev:st.ev}))}catch(_){}}
 const CHAVE='ativos-visitas-'+document.title;
 let VL={}; try{VL=JSON.parse(localStorage.getItem(CHAVE)||'{}')||{}}catch(e){VL={}}
 function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify(VL))}catch(e){}}
@@ -161,23 +169,29 @@ try{
 }catch(e){ map=null; document.getElementById('mapa').innerHTML='<p class="dica" style="margin:12px">O mapa precisa de internet para carregar. Os cartões abaixo funcionam sem ele.</p>'; }
 function icone(d){return L.divIcon({className:'',html:`<div class="pin ${d.pl?'':'op'} ${d.sd?'sd':''} ${visita(d)?'vis':''}" style="background:${d.cor}">${d.p}</div>`,iconSize:d.pl?[24,24]:[18,18],iconAnchor:d.pl?[12,12]:[9,9]})}
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function vis(d){return (st.gr==='todos'||d.g===st.gr)&&(st.sg.size===0||st.sg.has(d.s))&&(st.br.size===0||st.br.has(d.br))&&(st.fg.size===0||st.fg.has(d.ff))&&(!st.sd||d.sd)&&(st.op||d.pl)&&!(st.ev&&visita(d))&&(!st.bl||d.b===st.bl)}
+function vis(d){return (st.gr==='todos'||d.g===st.gr)&&(st.sg.size===0||st.sg.has(d.s))&&(st.br.size===0||st.br.has(d.br))&&(st.fg.size===0||st.fg.has(d.ff))&&(!st.sd||d.sd)&&(st.op||d.pl)&&!(st.ev&&visita(d))&&(st.bl.size===0||st.bl.has(d.b))}
 function pintar(d){const v=visita(d), el=document.getElementById('c'+d.p); el.classList.toggle('vis',!!v);
  const s=el.querySelector('.selo'), b=el.querySelector('.marcar'), sel=el.querySelector('select');
  s.textContent=v?('✓ Visitada'+(v.d?' em '+v.d:'')+(v.planilha?' (planilha)':'')):''; b.hidden=!(v&&!v.planilha); sel.value=v?(v.r||''):sel.value;
  if(map&&mk[d.p]) mk[d.p].setIcon(icone(d));}
-function aplicar(){
+function aplicar(){ guardaF();
  const pts=[O]; let n=0;
  D.forEach(d=>{const v=vis(d); document.getElementById('c'+d.p).hidden=!v; n+=v;
   if(map){ if(v){mk[d.p].addTo(map); if(d.pl) pts.push([d.la,d.lo]);} else map.removeLayer(mk[d.p]); }});
  document.querySelectorAll('section.bloco').forEach(s=>{s.hidden=!s.querySelector('article:not([hidden])')});
  document.getElementById('tot').textContent=n; document.getElementById('nvis').textContent=D.filter(d=>d.pl&&visita(d)).length; document.getElementById('vazio').style.display=n?'none':'block';
- if(map){ linha.setLatLngs(pts); const b=D.filter(vis).map(d=>[d.la,d.lo]).concat([O]); if(b.length>1) map.fitBounds(b,{padding:[20,20],maxZoom:15}); }
+ if(map){ linha.setLatLngs(pts); const b=D.filter(vis).map(d=>[d.la,d.lo]); if(!st.bl.size&&!st.br.size) b.push(O); if(b.length>1) map.fitBounds(b,{padding:[20,20],maxZoom:15,animate:false}); }
  document.getElementById('gr').value=st.gr;
  document.querySelectorAll('[data-sg]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.sg===''?st.sg.size===0:st.sg.has(c.dataset.sg)));
  document.querySelectorAll('[data-br]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.br===''?st.br.size===0:st.br.has(c.dataset.br)));
  document.querySelectorAll('[data-fg]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.fg===''?st.fg.size===0:st.fg.has(c.dataset.fg)));
- const nf=(st.sg.size>0?st.sg.size:0)+st.br.size+st.fg.size+st.sd+(!st.op)+st.ev; document.getElementById('nf').textContent=nf?'('+nf+')':'';
+ document.querySelectorAll('[data-bk]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.bk===''?st.bl.size===0:st.bl.has(+c.dataset.bk)));
+ document.getElementById('bl').textContent=st.bl.size===0?'Blocos':(st.bl.size===1?(ROTN[[...st.bl][0]]||'1 bloco'):st.bl.size+' blocos');
+ document.getElementById('bb').textContent=st.br.size===0?'Bairros':(st.br.size===1?[...st.br][0]:st.br.size+' bairros');
+ document.querySelectorAll('[data-bbm]').forEach(c=>{const k=c.dataset.bbm; c.checked=k?st.br.has(k):st.br.size===0});
+ document.querySelectorAll('[data-bm]').forEach(c=>{const k=+c.dataset.bm; c.checked=k?st.bl.has(k):st.bl.size===0});
+ document.getElementById('blv').textContent=(st.bl.size>1?st.bl.size+' blocos escolhidos · ':'')+(st.br.size>1?'Bairros: '+[...st.br].join(', ')+' · ':'');
+ const nf=(st.sg.size>0?st.sg.size:0)+(st.bl.size>1?st.bl.size:0)+st.br.size+st.fg.size+st.sd+(!st.op)+st.ev; document.getElementById('nf').textContent=nf?'('+nf+')':'';
  document.getElementById('sd').setAttribute('aria-pressed',st.sd); document.getElementById('op').setAttribute('aria-pressed',st.op); document.getElementById('ev').setAttribute('aria-pressed',st.ev);
 }
 document.getElementById('gr').onchange=e=>{st.gr=e.target.value;aplicar()};
@@ -187,10 +201,15 @@ document.querySelectorAll('[data-br]').forEach(c=>c.onclick=()=>{const s=c.datas
 document.getElementById('sd').onclick=()=>{st.sd=!st.sd;aplicar()};
 document.getElementById('op').onclick=()=>{st.op=!st.op;aplicar()};
 document.getElementById('ev').onclick=()=>{st.ev=!st.ev;aplicar()};
-document.getElementById('bl').value=String(st.bl);
-document.getElementById('bl').onchange=e=>{st.bl=+e.target.value; try{localStorage.setItem(CHB,st.bl)}catch(_){} aplicar(); if(st.bl&&matchMedia('(min-width:900px)').matches){const s=document.getElementById('b'+st.bl); if(s) s.scrollIntoView({block:'start'})}};
+const MENUS=[['bl','blmenu','blpronto'],['bb','bbmenu','bbpronto']].map(([b,m,p])=>({b:document.getElementById(b),m:document.getElementById(m),p:document.getElementById(p)}));
+function menuAbre(x,v){MENUS.forEach(o=>{if(o!==x){o.m.hidden=true;o.b.setAttribute('aria-expanded',false)}}); if(v){const r=x.b.getBoundingClientRect(); x.m.style.top=(r.bottom+6)+'px'; x.m.style.maxHeight=Math.max(220,innerHeight-r.bottom-20)+'px'} x.m.hidden=!v; x.b.setAttribute('aria-expanded',v)}
+MENUS.forEach(x=>{x.b.onclick=e=>{e.stopPropagation(); menuAbre(x,x.m.hidden)}; x.m.onclick=e=>e.stopPropagation(); x.p.onclick=()=>{menuAbre(x,false); if(map) setTimeout(()=>{map.invalidateSize(); aplicar()},30)}});
+document.addEventListener('click',()=>MENUS.forEach(x=>{if(!x.m.hidden) menuAbre(x,false)}));
+document.querySelectorAll('[data-bbm]').forEach(c=>c.onchange=()=>{const k=c.dataset.bbm; if(!k) st.br.clear(); else c.checked?st.br.add(k):st.br.delete(k); aplicar()});
+document.querySelectorAll('[data-bm]').forEach(c=>c.onchange=()=>{const k=+c.dataset.bm; if(!k) st.bl.clear(); else c.checked?st.bl.add(k):st.bl.delete(k); guardaBl(); aplicar()});
+document.querySelectorAll('[data-bk]').forEach(c=>c.onclick=()=>{const k=+c.dataset.bk; if(!k) st.bl.clear(); else st.bl.has(k)?st.bl.delete(k):st.bl.add(k); guardaBl(); aplicar()});
 const ab=document.getElementById('abre'), pn=document.getElementById('painel'), ag=document.getElementById('abreguia'), gu=document.getElementById('guia');
-ab.onclick=()=>{pn.hidden=!pn.hidden; gu.hidden=true; ab.setAttribute('aria-expanded',!pn.hidden); ag.setAttribute('aria-expanded',false)};
+ab.onclick=()=>{pn.hidden=!pn.hidden; gu.hidden=true; ab.setAttribute('aria-expanded',!pn.hidden); ag.setAttribute('aria-expanded',false); if(map) setTimeout(()=>{map.invalidateSize(); aplicar()},60)};
 ag.onclick=()=>{gu.hidden=!gu.hidden; pn.hidden=true; ag.setAttribute('aria-expanded',!gu.hidden); ab.setAttribute('aria-expanded',false); if(!gu.hidden) document.querySelector('.barra').scrollIntoView({block:'start'})};
 addEventListener('resize',()=>{ if(map) map.invalidateSize() });
 const hoje=()=>new Date().toLocaleDateString('pt-BR');
@@ -243,10 +262,10 @@ if CF.get('fundo_mapa'):
     ext = os.path.splitext(CF['fundo_mapa'])[1].lower().lstrip('.').replace('jpg', 'jpeg')
     img = base64.b64encode(open(CF['fundo_mapa'], 'rb').read()).decode()
     fundo = (f"const FB={json.dumps(FB)};L.imageOverlay('data:image/{ext};base64,{img}',FB,{{attribution:'&copy; colaboradores do OpenStreetMap'}}).addTo(map);"
-             "map.setMaxBounds(FB);map.setMinZoom(13);map.setMaxZoom(16);")
+             "map.setMaxBounds(FB);map.setMinZoom(Math.max(12,map.getBoundsZoom(FB,true)));map.setMaxZoom(16);")
 else:
     fundo = "L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);"
-page = (page.replace('__TITULO__', E(CF['titulo'])).replace('__SAIDA__', E(CF['ponto_saida']['nome'])).replace('__FONTE__', E(CF['fonte'])).replace('__NPL__', str(npl)).replace('__NOP__', str(len(D) - npl)).replace('__NB__', str(len(ROT))).replace('__SEGS__', segchips).replace('__BAIRROS__', ''.join(f'<button class="chip" data-br="{E(b)}" aria-pressed="false">{E(b)}</button>' for b in bairros)).replace('__BLOPT__', '<option value="0">Blocos: todos</option>' + ''.join(f'<option value="{r["k"]}">{E(r["nome"])}</option>' for r in ROT))
+page = (page.replace('__TITULO__', E(CF['titulo'])).replace('__SAIDA__', E(CF['ponto_saida']['nome'])).replace('__FONTE__', E(CF['fonte'])).replace('__NPL__', str(npl)).replace('__NOP__', str(len(D) - npl)).replace('__NB__', str(len(ROT))).replace('__SEGS__', segchips).replace('__BAIRROS__', ''.join(f'<button class="chip" data-br="{E(b)}" aria-pressed="false">{E(b)}</button>' for b in bairros)).replace('__BLCHIPS__', ''.join(f'<button class="chip" data-bk="{r["k"]}" aria-pressed="false">{E(r["nome"])}</button>' for r in ROT)).replace('__BBOPT__', ''.join(f'<label class="blitem"><input type="checkbox" data-bbm="{E(b)}"> {E(b)}</label>' for b in sorted(bairros, key=lambda x: ("fora da área" in x, x)))).replace('__ROTN__', json.dumps({r['k']: r['nome'].split(':')[0] for r in ROT}, ensure_ascii=False)).replace('__BLOPT__', '' + ''.join(f'<label class="blitem"><input type="checkbox" data-bm="{r["k"]}"> {E(r["nome"])}</label>' for r in ROT))
         .replace('__BLOCOS__', '\n'.join(cards)).replace('__DADOS__', json.dumps(D, ensure_ascii=False)).replace('__O__', json.dumps(list(O))))
 page = page.replace('__FUNDO__', fundo)
 page = page.replace('__LEAFLET_CSS__', open(os.path.join(a.leaflet, 'leaflet.css')).read()).replace('__LEAFLET_JS__', open(os.path.join(a.leaflet, 'leaflet.js')).read())
