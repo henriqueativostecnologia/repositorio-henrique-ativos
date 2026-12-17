@@ -155,6 +155,8 @@ Faixas: **Fraco** abaixo de 40 · **Médio** 40 a 69 · **Forte** 70+. Fraco e M
 
 **Cartão da página (celular):** número da parada (cor: azul com site, verde sem site, cinza opcional, roxo visitada; contorno laranja = sem dono) · nome · segmento, bairro, nota e avaliações · com site / sem site (e o que é a página) · telefone · Cenário + oferta · sinais · case a levar · alertas · botões **Mostrar case**, **Ver no Maps**, **Site/Página**, **Ligar**, **No mapa** · lista **Resultado da visita** (marca sozinha) e **Desfazer**.
 
+**Link "Ver no Maps" (desde 17/12/2026):** formato oficial do Google (Maps URLs, `api=1`): `https://www.google.com/maps/search/?api=1&query=<lat,long>&query_place_id=<place_id>`. O formato antigo `maps/place/?q=place_id:` não é documentado e falhava no iPhone ("a pesquisa não pôde ser concluída"). Fonte: https://developers.google.com/maps/documentation/urls/get-started. As visitas da planilha voltam pelo place_id, então planilhas com o link antigo continuam valendo.
+
 ## Página do mapa
 
 * **Barra fixa:** Com/sem site · Bloco (lembrado no aparelho) · Filtros · "Mostrando X lojas · Y de Z planejadas visitadas".
