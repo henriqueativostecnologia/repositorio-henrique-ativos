@@ -92,7 +92,7 @@ section.bloco{scroll-margin-top:70px}
 </style></head><body>
 <header><div class="topo"><h1>Roteiro de visitas · __TITULO__</h1><button type="button" class="guia-bt" id="abreguia" aria-expanded="false" aria-controls="guia">Guia</button></div><p>__NPL__ planejadas · __NOP__ opcionais · __NB__ blocos · saída: __SAIDA__</p></header>
 <main>
-<div class="barra"><label class="bloco-sel"><span class="rot">Grupo</span> <select id="gr" aria-label="Grupo"><option value="todos">Com/sem site</option><option value="com site">Com site</option><option value="sem site">Sem site</option></select></label><label class="bloco-sel"><span class="rot">Bloco</span> <select id="bl" aria-label="Mostrar só um bloco">__BLOPT__</select></label><button type="button" class="abre" id="abre" aria-expanded="false" aria-controls="painel">Filtros <span id="nf"></span></button><span class="resumo">Mostrando <b id="tot"></b> lojas · <b id="nvis">0</b> de __NPL__ planejadas visitadas</span></div>
+<div class="barra"><label class="bloco-sel"><span class="rot">Grupo</span> <select id="gr" aria-label="Grupo"><option value="todos">Com/sem site</option><option value="com site">Com site</option><option value="sem site">Sem site</option></select></label><label class="bloco-sel"><span class="rot">Bloco</span> <select id="bl" aria-label="Mostrar só um bloco">__BLOPT__</select></label><button type="button" class="abre" id="abre" aria-expanded="false" aria-controls="painel">Filtros <span id="nf"></span></button><span class="resumo"><b id="blv"></b> Mostrando <b id="tot"></b> lojas · <b id="nvis">0</b> de __NPL__ planejadas visitadas</span></div>
 <div id="guia" hidden>
 <div class="titulo">Cenários: o que oferecer</div>
 <ul class="guia-l">
@@ -125,6 +125,8 @@ section.bloco{scroll-margin-top:70px}
  <div class="linha" role="group" aria-label="Força no Google"><button class="chip" data-fg="" aria-pressed="true">Todas</button><button class="chip" data-fg="Fraco" aria-pressed="false">Fraco</button><button class="chip" data-fg="Médio" aria-pressed="false">Médio</button><button class="chip" data-fg="Forte" aria-pressed="false">Forte</button></div>
 <div class="titulo">Segmentos (toque em mais de um para juntar)</div>
  <div class="linha" role="group" aria-label="Segmento"><button class="chip" data-sg="" aria-pressed="true">Todos os segmentos</button>__SEGS__</div>
+<div class="titulo">Blocos (toque em mais de um para juntar)</div>
+ <div class="linha" role="group" aria-label="Bloco"><button class="chip" data-bk="" aria-pressed="true">Todos os blocos</button>__BLCHIPS__</div>
 <div class="titulo">Bairros (toque em mais de um para juntar)</div>
  <div class="linha" role="group" aria-label="Bairro"><button class="chip" data-br="" aria-pressed="true">Todos os bairros</button>__BAIRROS__</div>
 <div id="copiado" hidden></div>
@@ -139,8 +141,9 @@ __BLOCOS__
 <script>__LEAFLET_JS__</script>
 <script>
 const D=__DADOS__, O=__O__;
-const st={gr:'todos',fg:new Set(),sg:new Set(),br:new Set(),sd:false,op:true,ev:false,bl:0};
-const CHB='ativos-bloco-'+document.title; try{st.bl=+(localStorage.getItem(CHB)||0)||0}catch(e){}
+const st={gr:'todos',fg:new Set(),sg:new Set(),br:new Set(),sd:false,op:true,ev:false,bl:new Set()};
+const CHB='ativos-bloco-'+document.title; try{const v=JSON.parse(localStorage.getItem(CHB)||'[]'); st.bl=new Set((Array.isArray(v)?v:(v?[v]:[])).map(Number).filter(Boolean))}catch(e){}
+function guardaBl(){try{localStorage.setItem(CHB,JSON.stringify([...st.bl]))}catch(_){}}
 const CHAVE='ativos-visitas-'+document.title;
 let VL={}; try{VL=JSON.parse(localStorage.getItem(CHAVE)||'{}')||{}}catch(e){VL={}}
 function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify(VL))}catch(e){}}
@@ -161,7 +164,7 @@ try{
 }catch(e){ map=null; document.getElementById('mapa').innerHTML='<p class="dica" style="margin:12px">O mapa precisa de internet para carregar. Os cartões abaixo funcionam sem ele.</p>'; }
 function icone(d){return L.divIcon({className:'',html:`<div class="pin ${d.pl?'':'op'} ${d.sd?'sd':''} ${visita(d)?'vis':''}" style="background:${d.cor}">${d.p}</div>`,iconSize:d.pl?[24,24]:[18,18],iconAnchor:d.pl?[12,12]:[9,9]})}
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function vis(d){return (st.gr==='todos'||d.g===st.gr)&&(st.sg.size===0||st.sg.has(d.s))&&(st.br.size===0||st.br.has(d.br))&&(st.fg.size===0||st.fg.has(d.ff))&&(!st.sd||d.sd)&&(st.op||d.pl)&&!(st.ev&&visita(d))&&(!st.bl||d.b===st.bl)}
+function vis(d){return (st.gr==='todos'||d.g===st.gr)&&(st.sg.size===0||st.sg.has(d.s))&&(st.br.size===0||st.br.has(d.br))&&(st.fg.size===0||st.fg.has(d.ff))&&(!st.sd||d.sd)&&(st.op||d.pl)&&!(st.ev&&visita(d))&&(st.bl.size===0||st.bl.has(d.b))}
 function pintar(d){const v=visita(d), el=document.getElementById('c'+d.p); el.classList.toggle('vis',!!v);
  const s=el.querySelector('.selo'), b=el.querySelector('.marcar'), sel=el.querySelector('select');
  s.textContent=v?('✓ Visitada'+(v.d?' em '+v.d:'')+(v.planilha?' (planilha)':'')):''; b.hidden=!(v&&!v.planilha); sel.value=v?(v.r||''):sel.value;
@@ -172,12 +175,15 @@ function aplicar(){
   if(map){ if(v){mk[d.p].addTo(map); if(d.pl) pts.push([d.la,d.lo]);} else map.removeLayer(mk[d.p]); }});
  document.querySelectorAll('section.bloco').forEach(s=>{s.hidden=!s.querySelector('article:not([hidden])')});
  document.getElementById('tot').textContent=n; document.getElementById('nvis').textContent=D.filter(d=>d.pl&&visita(d)).length; document.getElementById('vazio').style.display=n?'none':'block';
- if(map){ linha.setLatLngs(pts); const b=D.filter(vis).map(d=>[d.la,d.lo]); if(!st.bl) b.push(O); if(b.length>1) map.fitBounds(b,{padding:[20,20],maxZoom:15}); }
+ if(map){ linha.setLatLngs(pts); const b=D.filter(vis).map(d=>[d.la,d.lo]); if(!st.bl.size) b.push(O); if(b.length>1) map.fitBounds(b,{padding:[20,20],maxZoom:15,animate:false}); }
  document.getElementById('gr').value=st.gr;
  document.querySelectorAll('[data-sg]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.sg===''?st.sg.size===0:st.sg.has(c.dataset.sg)));
  document.querySelectorAll('[data-br]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.br===''?st.br.size===0:st.br.has(c.dataset.br)));
  document.querySelectorAll('[data-fg]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.fg===''?st.fg.size===0:st.fg.has(c.dataset.fg)));
- const nf=(st.sg.size>0?st.sg.size:0)+st.br.size+st.fg.size+st.sd+(!st.op)+st.ev; document.getElementById('nf').textContent=nf?'('+nf+')':'';
+ document.querySelectorAll('[data-bk]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.bk===''?st.bl.size===0:st.bl.has(+c.dataset.bk)));
+ document.getElementById('bl').value=st.bl.size===0?'0':(st.bl.size===1?String([...st.bl][0]):'v');
+ document.getElementById('blv').textContent=st.bl.size>1?st.bl.size+' blocos escolhidos · ':'';
+ const nf=(st.sg.size>0?st.sg.size:0)+(st.bl.size>1?st.bl.size:0)+st.br.size+st.fg.size+st.sd+(!st.op)+st.ev; document.getElementById('nf').textContent=nf?'('+nf+')':'';
  document.getElementById('sd').setAttribute('aria-pressed',st.sd); document.getElementById('op').setAttribute('aria-pressed',st.op); document.getElementById('ev').setAttribute('aria-pressed',st.ev);
 }
 document.getElementById('gr').onchange=e=>{st.gr=e.target.value;aplicar()};
@@ -187,10 +193,10 @@ document.querySelectorAll('[data-br]').forEach(c=>c.onclick=()=>{const s=c.datas
 document.getElementById('sd').onclick=()=>{st.sd=!st.sd;aplicar()};
 document.getElementById('op').onclick=()=>{st.op=!st.op;aplicar()};
 document.getElementById('ev').onclick=()=>{st.ev=!st.ev;aplicar()};
-document.getElementById('bl').value=String(st.bl);
-document.getElementById('bl').onchange=e=>{st.bl=+e.target.value; try{localStorage.setItem(CHB,st.bl)}catch(_){} aplicar(); if(st.bl&&matchMedia('(min-width:900px)').matches){const s=document.getElementById('b'+st.bl); if(s) s.scrollIntoView({block:'start'})}};
+document.getElementById('bl').onchange=e=>{const v=e.target.value; if(v==='v'){aplicar();return} st.bl=new Set(+v?[+v]:[]); guardaBl(); aplicar(); if(+v&&matchMedia('(min-width:900px)').matches){const s=document.getElementById('b'+v); if(s) s.scrollIntoView({block:'start'})}};
+document.querySelectorAll('[data-bk]').forEach(c=>c.onclick=()=>{const k=+c.dataset.bk; if(!k) st.bl.clear(); else st.bl.has(k)?st.bl.delete(k):st.bl.add(k); guardaBl(); aplicar()});
 const ab=document.getElementById('abre'), pn=document.getElementById('painel'), ag=document.getElementById('abreguia'), gu=document.getElementById('guia');
-ab.onclick=()=>{pn.hidden=!pn.hidden; gu.hidden=true; ab.setAttribute('aria-expanded',!pn.hidden); ag.setAttribute('aria-expanded',false)};
+ab.onclick=()=>{pn.hidden=!pn.hidden; gu.hidden=true; ab.setAttribute('aria-expanded',!pn.hidden); ag.setAttribute('aria-expanded',false); if(map) setTimeout(()=>{map.invalidateSize(); aplicar()},60)};
 ag.onclick=()=>{gu.hidden=!gu.hidden; pn.hidden=true; ag.setAttribute('aria-expanded',!gu.hidden); ab.setAttribute('aria-expanded',false); if(!gu.hidden) document.querySelector('.barra').scrollIntoView({block:'start'})};
 addEventListener('resize',()=>{ if(map) map.invalidateSize() });
 const hoje=()=>new Date().toLocaleDateString('pt-BR');
@@ -246,7 +252,7 @@ if CF.get('fundo_mapa'):
              "map.setMaxBounds(FB);map.setMinZoom(12);map.setMaxZoom(16);")
 else:
     fundo = "L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);"
-page = (page.replace('__TITULO__', E(CF['titulo'])).replace('__SAIDA__', E(CF['ponto_saida']['nome'])).replace('__FONTE__', E(CF['fonte'])).replace('__NPL__', str(npl)).replace('__NOP__', str(len(D) - npl)).replace('__NB__', str(len(ROT))).replace('__SEGS__', segchips).replace('__BAIRROS__', ''.join(f'<button class="chip" data-br="{E(b)}" aria-pressed="false">{E(b)}</button>' for b in bairros)).replace('__BLOPT__', '<option value="0">Blocos: todos</option>' + ''.join(f'<option value="{r["k"]}">{E(r["nome"])}</option>' for r in ROT))
+page = (page.replace('__TITULO__', E(CF['titulo'])).replace('__SAIDA__', E(CF['ponto_saida']['nome'])).replace('__FONTE__', E(CF['fonte'])).replace('__NPL__', str(npl)).replace('__NOP__', str(len(D) - npl)).replace('__NB__', str(len(ROT))).replace('__SEGS__', segchips).replace('__BAIRROS__', ''.join(f'<button class="chip" data-br="{E(b)}" aria-pressed="false">{E(b)}</button>' for b in bairros)).replace('__BLCHIPS__', ''.join(f'<button class="chip" data-bk="{r["k"]}" aria-pressed="false">{E(r["nome"])}</button>' for r in ROT)).replace('__BLOPT__', '<option value="0">Blocos: todos</option><option value="v" hidden>Vários blocos (em Filtros)</option>' + ''.join(f'<option value="{r["k"]}">{E(r["nome"])}</option>' for r in ROT))
         .replace('__BLOCOS__', '\n'.join(cards)).replace('__DADOS__', json.dumps(D, ensure_ascii=False)).replace('__O__', json.dumps(list(O))))
 page = page.replace('__FUNDO__', fundo)
 page = page.replace('__LEAFLET_CSS__', open(os.path.join(a.leaflet, 'leaflet.css')).read()).replace('__LEAFLET_JS__', open(os.path.join(a.leaflet, 'leaflet.js')).read())
