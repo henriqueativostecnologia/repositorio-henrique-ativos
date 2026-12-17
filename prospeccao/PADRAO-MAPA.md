@@ -28,6 +28,8 @@ Qualquer sócio cria o mapa de uma cidade ou bairro novo **idêntico** ao de Nov
 | Fundo do mapa e seus limites (`fundo_mapa`, `limites_fundo`) | Campos do cartão, filtros, cores e alertas da página |
 | Lista de redes da região (`redes`, `fora_do_roteiro`, `conferir_segmento`) | Limites dos **sinais** (nota 4,0, 10 avaliações, PageSpeed 50, ano 2023): **não cortam lojas**, só definem alertas e cenário |
 | Fonte e descrição da área (`fonte`, `area_descricao`) | Cases por segmento (`cases`), iguais em todas as cidades |
+| Não concorrência com clientes (`nao_concorrencia`: bairro → segmentos que não entram) | |
+| Segmentos buscados na cidade toda (`cidade_toda`): lojas fora da área entram em blocos próprios, no fim do roteiro | |
 
 Qualquer mudança na coluna da direita é decisão do Henrique e entra por PR, valendo para todas as cidades.
 
@@ -138,8 +140,10 @@ Faixas: **Fraco** abaixo de 40 · **Médio** 40 a 69 · **Forte** 70+. Fraco e M
 |---|---|
 | Case próprio | Cafeteria e empório (mesmo case) · hamburgueria · self-service/marmita · italiano · japonês · distribuidora/adega · estética e lava-jato (mesmo case) · climatização · tatuagem |
 | Case emprestado (o de alimentação mais parecido) | Bar · Restaurante (outros) |
-| Sem case próprio (landing em produção) | Barbearia · Celular · Beleza |
-| Sem case, playbook próprio | Advocacia (vai usar a página do CLI-001 Dr. Felipe quando publicada) · Imobiliária · Construtora · Compra e venda de veículos |
+| Case próprio (landings novas, 17/12/2026) | Barbearia · Celular · Oficina mecânica · Advocacia trabalhista |
+| Case provisório (o de distribuidora) | Lounge / narguileria · Tabacaria (até sair a landing de lounge) |
+| Sem case próprio | Beleza · Advocacia previdenciária |
+| Sem case, playbook próprio | Imobiliária e Construtora (landing em refação) · Compra e venda de veículos |
 
 **Alertas (por extenso no cartão):** Ficha sem dono: mostrar no celular · Poucas avaliações: confirme que está aberta · Nota baixa: conversa sobre reputação · Rede: perguntar quem decide o marketing · Conferir se é do segmento · Conferir se é a mesma loja da parada X · Sem case ainda: visitar só quando o case estiver pronto.
 
@@ -196,6 +200,11 @@ Registro para este chat e o outro chat do Claude acompanharem as mudanças um do
 | 17/11/2026 | Força no Google (0 a 100); Fraco e Médio contam como Google fraco no cenário |
 | 18/11/2026 | Regras comerciais fechadas passam a ter a pasta `comercial/` como fonte oficial (regra de sincronia entre chats) |
 | 23/11/2026 | Regras do mapa registradas em `comercial/segmentos/comercio-local.md`; self-service continua segmento separado |
+| 17/12/2026 | Belo Horizonte, 2 mapas: Mapa 1 (vários segmentos, 18 bairros da Pampulha) e Mapa 2 (noite: distribuidora, adega, lounge e tabacaria, regional Pampulha). Distribuidora/adega só no Mapa 2 |
+| 17/12/2026 | Segmentos novos: Oficina mecânica (Mapa 1), Lounge / narguileria e Tabacaria (Mapa 2). Lounges entram da cidade toda, em blocos "fora da área" no fim |
+| 17/12/2026 | Não concorrência: não abordar distribuidora, adega, lounge e tabacaria no bairro Ouro Preto (BH), onde fica o cliente CLI-004 Guto Bebidas |
+| 17/12/2026 | Página de plataforma (Google Sites, Wix grátis, cardápio, catálogo, agendamento, links) conta como "sem site" |
+| 17/12/2026 | Busca com erro da SerpApi para o programa e não fica guardada |
 
 ## Documentos relacionados
 
