@@ -117,12 +117,15 @@ for v in M.values():
         for x in v[1:]: x['dup_de'] = v[0]
 
 # blocos: semente = planejada livre mais perto da avenida; o bloco cresce pela vizinha mais próxima do bloco
-P = [l for l in L if l['plan']]; livres = P[:]; blocos = []
-while livres:
-    s = min(livres, key=lambda l: km(O, l['p'])); b = [s]; livres.remove(s)
-    while len(b) < 10 and livres:
-        n = min(livres, key=lambda l: min(km(l['p'], x['p']) for x in b)); b.append(n); livres.remove(n)
-    blocos.append(b)
+# lojas "fora da área" (segmento buscado na cidade toda, campo "cidade_toda") vão em blocos próprios, depois dos da área
+FA = lambda l: '(fora da área)' in l['bairro']
+P = [l for l in L if l['plan']]; blocos = []
+for livres in ([l for l in P if not FA(l)], [l for l in P if FA(l)]):
+    while livres:
+        s = min(livres, key=lambda l: km(O, l['p'])); b = [s]; livres.remove(s)
+        while len(b) < 10 and livres:
+            n = min(livres, key=lambda l: min(km(l['p'], x['p']) for x in b)); b.append(n); livres.remove(n)
+        blocos.append(b)
 # ordem dentro do bloco: vizinho mais próximo a partir do fim do bloco anterior + 2-opt (caminho aberto)
 def caminho(ini, pts):
     rest = pts[:]; r = []; cur = ini
@@ -147,15 +150,16 @@ for k, b in enumerate(blocos, 1):
 op = defaultdict(list)
 for l in L:
     if not l['plan']:
-        a = min(P, key=lambda x: km(x['p'], l['p'])); op[a['parada']].append(l); l['ancora'] = a
+        PP = [x for x in P if FA(x) == FA(l)] or P
+        a = min(PP, key=lambda x: km(x['p'], l['p'])); op[a['parada']].append(l); l['ancora'] = a
 for pid, v in op.items():
     a = v[0]['ancora']; v.sort(key=lambda l: km(a['p'], l['p']))
     for i, l in enumerate(v):
         l['parada'] = f"{pid}{string.ascii_lowercase[i]}"; l['bloco'] = a['bloco']; l['dist'] = km(a['p'], l['p'])
 # bairros dos blocos
 def nome_bloco(k):
-    c = Counter(re.sub(r' \(borda\)', '', x['bairro']) for x in blocos[k - 1]).most_common(2)
-    return f"Bloco {k}: " + ' e '.join(b for b, _ in c)
+    c = Counter(re.sub(r' \((borda|fora da área)\)', '', x['bairro']) for x in blocos[k - 1]).most_common(2)
+    return f"Bloco {k}: " + ('fora da área, ' if FA(blocos[k - 1][0]) else '') + ' e '.join(b for b, _ in c)
 for l in L: l['bloco_nome'] = nome_bloco(l['bloco'])
 # alertas
 for l in L:

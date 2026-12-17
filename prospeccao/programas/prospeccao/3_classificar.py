@@ -49,7 +49,18 @@ SOCIAL = {'instagram.com': 'só Instagram', 'facebook.com': 'só Facebook', 'fb.
           'neemo': 'só cardápio online', 'menudino': 'só cardápio online', 'jotaja': 'só cardápio online', 'yooga': 'só cardápio online',
           'appbarber': 'só página de agendamento', 'trinks.com': 'só página de agendamento', 'lojalocal': 'só página de plataforma',
           'inforempresa': 'só página de plataforma', 'reclameaqui': 'só página de plataforma', 'keepo.': 'só página de links',
-          'smartpos': 'só cardápio online'}
+          'smartpos': 'só cardápio online',
+          # achadas em BH (17/12/2026)
+          'sites.google.com': 'só site grátis do Google', 'negocio.site': 'só site grátis do Google', 'drive.google.com': 'só página de plataforma',
+          'play.google.com': 'só página de plataforma', 'wixsite.com': 'só site grátis de plataforma', 'godaddysites.com': 'só site grátis de plataforma',
+          'gamma.app': 'só página de plataforma', 'gamma.site': 'só página de plataforma', 'smallpage': 'só página de plataforma', 'kyte.site': 'só página de plataforma',
+          'shopee.com': 'só página de plataforma', 'solutudo': 'só página de plataforma', 'mechameaqui': 'só página de plataforma',
+          'linkr.bio': 'só página de links', 'w.app/': 'só WhatsApp', 'markey.pro': 'só página de links',
+          'avec.app': 'só página de agendamento', 'salonsoft': 'só página de agendamento', 'agendaservico': 'só página de agendamento',
+          'saipos': 'só cardápio online', 'mandarpedido': 'só cardápio online', 'deliverydireto': 'só cardápio online', 'instadelivery': 'só cardápio online',
+          'pediraqui': 'só cardápio online', 'accon.ai': 'só cardápio online', 'menudigital': 'só cardápio online', 'loja.menu': 'só cardápio online',
+          'catalogo.stone': 'só catálogo online', 'stoqui': 'só catálogo online', 'vendizap': 'só catálogo online', 'zapmagrobot': 'só catálogo online',
+          'lojavirtualnuvem': 'só catálogo online', 'dvstore': 'só catálogo online'}
 def site(w):
     wl = (w or '').lower()
     if not wl: return 'Sem site', 'sem site'
@@ -77,7 +88,10 @@ AUTO = ('automotiv', 'carro', 'auto ', 'autos', 'veicul', 'car ', 'car studio', 
 EST = ('estetica', 'detalhamento', 'detailing', 'polimento', 'vitrificacao', 'car studio', 'ppf', 'insulfilm', 'pelicula', 'envelopamento', 'higienizacao')
 BELEZA = ('salao', 'beleza', 'cabeleire', 'manicure', 'unha', 'sobrancelha', 'maquiag', 'depila', 'estetica', 'esmalter', 'cilios', 'spa', 'nail')
 CLINICA = ('clinica', 'medic', 'odont', 'dentist', 'consultorio', 'fisioter', 'psicolog', 'laborat', 'saude', 'pediatr', 'ortoped', 'dermat', 'oftalm', 'nutri')
-RESTAURANTES = {'restaurante', 'hamburgueria', 'restaurante japonês', 'restaurante italiano'}
+RESTAURANTES = {'restaurante', 'hamburgueria', 'restaurante japonês', 'restaurante italiano', 'pizzaria', 'restaurante self-service'}
+NOITE = {'lounge', 'tabacaria', 'narguilé'}
+LOUNGE = ('lounge', 'bar com tabacaria', 'narguil', 'hookah', 'shisha', 'casa noturna', 'night club', 'nightclub', 'boate', 'balada', 'tabacaria e bar')
+NAO_LOUNGE = ('hotel', 'aeroporto', 'airport', 'sala vip', 'vip lounge', 'salao', 'beleza', 'cabeleire', 'barbear', 'estetica', 'spa', 'nail', 'unha', 'clinica', 'moveis', 'decorac', 'cinema')
 # Restaurante separado por tipo: cada tipo usa um case diferente na visita
 def tipo_restaurante(t):
     if any(k in t for k in ('hamburg', 'burger', 'smash')): return 'Hamburgueria'
@@ -102,6 +116,11 @@ def segmento(x):
     if qs & {'salão de beleza', 'clínica de estética'} and any(k in t for k in BELEZA): return 'Beleza', ''
     if 'clínica' in qs and any(k in t for k in CLINICA): return 'Clínica (só mapear)', ''
     if qs & {'assistência técnica de celular', 'loja de celular'} and any(k in t for k in ('celular', 'smartphone', 'iphone', 'assistencia tecnica', 'telefone', 'eletronic', 'apple')): return 'Celular (manutenção e venda)', ''
+    # noite (decisão de 17/12/2026): lounge e narguileria (consumo no local, quase balada) e tabacaria
+    if qs & NOITE or (qs & {'distribuidora de bebidas', 'adega'} and any(k in tp for k in ('lounge', 'narguil', 'hookah', 'tabacaria', 'casa noturna', 'boate'))):
+        if not any(k in t for k in NAO_LOUNGE) and any(k in t for k in LOUNGE): return 'Lounge / narguileria', ''
+        if not any(k in t for k in NAO_LOUNGE) and any(k in t for k in ('tabacaria', 'tabaco', 'charutaria', 'headshop', 'head shop')): return 'Tabacaria', ''
+    if 'oficina mecânica' in qs and any(k in t for k in ('mecanic', 'oficina', 'auto center', 'autocenter', 'centro automotivo', 'auto peca', 'suspens', 'injecao', 'cambio', 'freio', 'retifica')): return 'Oficina mecânica', ''
     if qs & {'distribuidora de bebidas', 'adega'} and any(k in t for k in ('distribuidora', 'bebida', 'adega', 'deposito de bebidas', 'cervej', 'conveniencia')): return 'Distribuidora de bebidas / adega', ''
     if 'estúdio de tatuagem' in qs and any(k in t for k in ('tatu', 'tattoo', 'ink', 'piercing')): return 'Tatuagem', ''
     if 'ar condicionado' in qs and any(k in t for k in ('ar condicionado', 'climatiz', 'refrigera')): return 'Climatização', ''
@@ -138,9 +157,15 @@ def marca(t): return ' '.join([w for w in re.split(r'[^a-z0-9]+', norm(re.split(
 linhas = []; fora = Counter(); lava_fora = 0
 for pid, x in L.items():
     r = x['r']; b = bairro(r)
-    if not b: fora['fora da área'] += 1; continue
     s, obs = segmento(x)
+    if not b and s in C.get('cidade_toda', []) and norm(C['cidade_no_endereco']) in norm(r.get('address')):
+        # segmento raro (config "cidade_toda", decisão de 17/12/2026): entra de qualquer bairro da cidade, num bloco à parte
+        m = re.search(r'-\s*([^,\-]+),\s*' + re.escape(C['cidade_no_endereco']), r.get('address') or '')
+        b = (m.group(1).strip() if m else 'outro bairro') + ' (fora da área)'
+    if not b: fora['fora da área'] += 1; continue
     if not s: fora['não é do segmento'] += 1; continue
+    # não concorrência (decisão de 17/12/2026): no bairro de um cliente, não entram lojas do mesmo segmento (config "nao_concorrencia")
+    if any(norm(b.replace(' (borda)', '')) == norm(bb) and s in segs for bb, segs in C.get('nao_concorrencia', {}).items()): fora['bairro de cliente (não concorrência)'] += 1; continue
     LJ = C.get('lava_jato_minimo')  # opcional; desde 17/11/2026 o padrão não corta lava-jato (nota baixa também é oportunidade)
     if LJ and s == 'Lava-jato' and not ((r.get('rating') or 0) >= LJ['nota'] and (r.get('reviews') or 0) >= LJ['avaliacoes']): lava_fora += 1; continue
     g, sit = site(r.get('website'))
