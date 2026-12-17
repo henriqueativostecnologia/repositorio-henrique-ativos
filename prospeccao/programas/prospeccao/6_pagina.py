@@ -172,7 +172,7 @@ function aplicar(){
   if(map){ if(v){mk[d.p].addTo(map); if(d.pl) pts.push([d.la,d.lo]);} else map.removeLayer(mk[d.p]); }});
  document.querySelectorAll('section.bloco').forEach(s=>{s.hidden=!s.querySelector('article:not([hidden])')});
  document.getElementById('tot').textContent=n; document.getElementById('nvis').textContent=D.filter(d=>d.pl&&visita(d)).length; document.getElementById('vazio').style.display=n?'none':'block';
- if(map){ linha.setLatLngs(pts); const b=D.filter(vis).map(d=>[d.la,d.lo]).concat([O]); if(b.length>1) map.fitBounds(b,{padding:[20,20],maxZoom:15}); }
+ if(map){ linha.setLatLngs(pts); const b=D.filter(vis).map(d=>[d.la,d.lo]); if(!st.bl) b.push(O); if(b.length>1) map.fitBounds(b,{padding:[20,20],maxZoom:15}); }
  document.getElementById('gr').value=st.gr;
  document.querySelectorAll('[data-sg]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.sg===''?st.sg.size===0:st.sg.has(c.dataset.sg)));
  document.querySelectorAll('[data-br]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.br===''?st.br.size===0:st.br.has(c.dataset.br)));
@@ -243,7 +243,7 @@ if CF.get('fundo_mapa'):
     ext = os.path.splitext(CF['fundo_mapa'])[1].lower().lstrip('.').replace('jpg', 'jpeg')
     img = base64.b64encode(open(CF['fundo_mapa'], 'rb').read()).decode()
     fundo = (f"const FB={json.dumps(FB)};L.imageOverlay('data:image/{ext};base64,{img}',FB,{{attribution:'&copy; colaboradores do OpenStreetMap'}}).addTo(map);"
-             "map.setMaxBounds(FB);map.setMinZoom(13);map.setMaxZoom(16);")
+             "map.setMaxBounds(FB);map.setMinZoom(12);map.setMaxZoom(16);")
 else:
     fundo = "L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);"
 page = (page.replace('__TITULO__', E(CF['titulo'])).replace('__SAIDA__', E(CF['ponto_saida']['nome'])).replace('__FONTE__', E(CF['fonte'])).replace('__NPL__', str(npl)).replace('__NOP__', str(len(D) - npl)).replace('__NB__', str(len(ROT))).replace('__SEGS__', segchips).replace('__BAIRROS__', ''.join(f'<button class="chip" data-br="{E(b)}" aria-pressed="false">{E(b)}</button>' for b in bairros)).replace('__BLOPT__', '<option value="0">Blocos: todos</option>' + ''.join(f'<option value="{r["k"]}">{E(r["nome"])}</option>' for r in ROT))
