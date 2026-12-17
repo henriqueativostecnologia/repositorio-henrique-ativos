@@ -77,7 +77,10 @@ AUTO = ('automotiv', 'carro', 'auto ', 'autos', 'veicul', 'car ', 'car studio', 
 EST = ('estetica', 'detalhamento', 'detailing', 'polimento', 'vitrificacao', 'car studio', 'ppf', 'insulfilm', 'pelicula', 'envelopamento', 'higienizacao')
 BELEZA = ('salao', 'beleza', 'cabeleire', 'manicure', 'unha', 'sobrancelha', 'maquiag', 'depila', 'estetica', 'esmalter', 'cilios', 'spa', 'nail')
 CLINICA = ('clinica', 'medic', 'odont', 'dentist', 'consultorio', 'fisioter', 'psicolog', 'laborat', 'saude', 'pediatr', 'ortoped', 'dermat', 'oftalm', 'nutri')
-RESTAURANTES = {'restaurante', 'hamburgueria', 'restaurante japonês', 'restaurante italiano'}
+RESTAURANTES = {'restaurante', 'hamburgueria', 'restaurante japonês', 'restaurante italiano', 'pizzaria', 'restaurante self-service'}
+NOITE = {'lounge', 'tabacaria', 'narguilé'}
+LOUNGE = ('lounge', 'bar com tabacaria', 'narguil', 'hookah', 'shisha', 'casa noturna', 'night club', 'nightclub', 'boate', 'balada', 'tabacaria e bar')
+NAO_LOUNGE = ('hotel', 'aeroporto', 'airport', 'sala vip', 'vip lounge', 'salao', 'beleza', 'cabeleire', 'barbear', 'estetica', 'spa', 'nail', 'unha', 'clinica', 'moveis', 'decorac', 'cinema')
 # Restaurante separado por tipo: cada tipo usa um case diferente na visita
 def tipo_restaurante(t):
     if any(k in t for k in ('hamburg', 'burger', 'smash')): return 'Hamburgueria'
@@ -102,6 +105,11 @@ def segmento(x):
     if qs & {'salão de beleza', 'clínica de estética'} and any(k in t for k in BELEZA): return 'Beleza', ''
     if 'clínica' in qs and any(k in t for k in CLINICA): return 'Clínica (só mapear)', ''
     if qs & {'assistência técnica de celular', 'loja de celular'} and any(k in t for k in ('celular', 'smartphone', 'iphone', 'assistencia tecnica', 'telefone', 'eletronic', 'apple')): return 'Celular (manutenção e venda)', ''
+    # noite (decisão de 17/12/2026): lounge e narguileria (consumo no local, quase balada) e tabacaria
+    if qs & NOITE or (qs & {'distribuidora de bebidas', 'adega'} and any(k in tp for k in ('lounge', 'narguil', 'hookah', 'tabacaria', 'casa noturna', 'boate'))):
+        if not any(k in t for k in NAO_LOUNGE) and any(k in t for k in LOUNGE): return 'Lounge / narguileria', ''
+        if not any(k in t for k in NAO_LOUNGE) and any(k in t for k in ('tabacaria', 'tabaco', 'charutaria', 'headshop', 'head shop')): return 'Tabacaria', ''
+    if 'oficina mecânica' in qs and any(k in t for k in ('mecanic', 'oficina', 'auto center', 'autocenter', 'centro automotivo', 'auto peca', 'suspens', 'injecao', 'cambio', 'freio', 'retifica')): return 'Oficina mecânica', ''
     if qs & {'distribuidora de bebidas', 'adega'} and any(k in t for k in ('distribuidora', 'bebida', 'adega', 'deposito de bebidas', 'cervej', 'conveniencia')): return 'Distribuidora de bebidas / adega', ''
     if 'estúdio de tatuagem' in qs and any(k in t for k in ('tatu', 'tattoo', 'ink', 'piercing')): return 'Tatuagem', ''
     if 'ar condicionado' in qs and any(k in t for k in ('ar condicionado', 'climatiz', 'refrigera')): return 'Climatização', ''
@@ -141,6 +149,8 @@ for pid, x in L.items():
     if not b: fora['fora da área'] += 1; continue
     s, obs = segmento(x)
     if not s: fora['não é do segmento'] += 1; continue
+    # não concorrência (decisão de 17/12/2026): no bairro de um cliente, não entram lojas do mesmo segmento (config "nao_concorrencia")
+    if any(norm(b.replace(' (borda)', '')) == norm(bb) and s in segs for bb, segs in C.get('nao_concorrencia', {}).items()): fora['bairro de cliente (não concorrência)'] += 1; continue
     LJ = C.get('lava_jato_minimo')  # opcional; desde 17/11/2026 o padrão não corta lava-jato (nota baixa também é oportunidade)
     if LJ and s == 'Lava-jato' and not ((r.get('rating') or 0) >= LJ['nota'] and (r.get('reviews') or 0) >= LJ['avaliacoes']): lava_fora += 1; continue
     g, sit = site(r.get('website'))

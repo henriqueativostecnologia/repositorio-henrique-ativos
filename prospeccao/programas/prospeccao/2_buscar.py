@@ -30,6 +30,10 @@ def search(params):
     res = j.get("result", {}); txt = res.get("content", [{}])[0].get("text", "") if res.get("content") else ""
     try: data = json.loads(txt)
     except Exception: data = {"_raw": txt[:2000], "_err": j.get("error")}
+    erro = str(data.get('error') or data.get('_err') or data.get('_raw') or '')
+    if erro and "hasn't returned any results" not in erro:
+        # erro de verdade (sem saldo, chave, limite): não guarda no cache e para, para não gastar à toa
+        print('PARANDO: a SerpApi respondeu com erro:', erro[:300]); sys.exit(3)
     json.dump(data, open(f, "w"), ensure_ascii=False); return data, True
 so = [t.strip() for t in a.termos.split(',') if t.strip()]
 plano = [(q, p, C['zoom_densos']) for q in C['termos_densos'] for p in PTS['densos']] + \
