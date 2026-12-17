@@ -2,6 +2,11 @@
 # Uso: python3 3_classificar.py dados/config.json dados/ dados/bairros.geojson dados/lojas.json
 # Não faz busca: lê só o que está em dados/raw/.
 import json, glob, sys, re, math, unicodedata
+# link "Ver no Maps" no formato oficial (Google Maps URLs, api=1): o formato antigo "maps/place/?q=place_id:" falhava no iPhone (17/12/2026)
+def link_maps(pid, gps=None, nome=''):
+    from urllib.parse import quote
+    q = f"{gps['latitude']},{gps['longitude']}" if gps else nome
+    return f"https://www.google.com/maps/search/?api=1&query={quote(str(q))}&query_place_id={pid}"
 from collections import Counter, defaultdict
 C = json.load(open(sys.argv[1])); D, GEO, OUT = sys.argv[2], sys.argv[3], sys.argv[4]
 
@@ -173,7 +178,7 @@ for pid, x in L.items():
                        end=r.get('address'), nota=r.get('rating'), aval=r.get('reviews'), tipo=r.get('type'), tipos=r.get('types'),
                        sem_dono='Sim' if r.get('unclaimed_listing') else '', pos=x['pos'], qs=sorted(x['qs']),
                        gourmet=gourmet(r) if s == 'Cafeteria' else '', gps=r.get('gps_coordinates'), horario=bool(r.get('operating_hours') or r.get('hours')),
-                       rede='', link=f"https://www.google.com/maps/place/?q=place_id:{pid}"))
+                       rede='', link=link_maps(pid, r.get('gps_coordinates'), r['title'])))
 for l in linhas:
     nn = norm(l['nome']) + ' ' + norm(l['site'])
     if any(k in nn for k in REDES): l['rede'] = 'Sim'

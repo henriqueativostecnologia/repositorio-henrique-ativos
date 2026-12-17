@@ -23,7 +23,13 @@ if len(sys.argv) > 4:
     for r in rows[1:]:
         lk = r[h['Link do Maps']] if 'Link do Maps' in h and h['Link do Maps'] < len(r) else None
         v = {k: (str(r[h[c]]).strip() if c in h and h[c] < len(r) and r[h[c]] not in (None, '') else '') for k, c in campos.items()}
-        if lk and any(v.values()): VIS[str(lk).strip()] = v
+        m_ = re.search(r'place_id[:=]([\w-]+)', str(lk or ''))  # chave = place_id: vale para o link antigo e o novo
+        if m_ and any(v.values()): VIS[m_.group(1)] = v
+# link "Ver no Maps" no formato oficial (Google Maps URLs, api=1), também para lojas classificadas antes de 17/12/2026
+from urllib.parse import quote
+for l in J['linhas']:
+    g = l.get('gps'); q = f"{g['latitude']},{g['longitude']}" if g else l['nome']
+    l['link'] = f"https://www.google.com/maps/search/?api=1&query={quote(q)}&query_place_id={l['pid']}"
 O = (C['ponto_saida']['lat'], C['ponto_saida']['lon'])
 def km(a, b):
     R = 6371.0088; p1, p2 = math.radians(a[0]), math.radians(b[0]); dp = p2 - p1; dl = math.radians(b[1] - a[1])
@@ -188,7 +194,7 @@ for k, ini, pts in rotas:
                       nop=sum(len(op[x['parada']]) for x in blocos[k - 1])))
 for l in L:
     for k in ('ancora', 'dup_de'): l.pop(k, None)
-for l in L: l['visita'] = VIS.get(l['link'], {})
+for l in L: l['visita'] = VIS.get(l['pid'], {})
 json.dump(dict(L=L, O=O, rotas=LINKS, config=C, so_mapear=SO_MAPEAR), open(OUT, 'w'), ensure_ascii=False)
 print('só mapear (fora do roteiro):', len(SO_MAPEAR))
 print('visitas trazidas da planilha:', sum(1 for l in L if l['visita']), 'de', len(VIS))
