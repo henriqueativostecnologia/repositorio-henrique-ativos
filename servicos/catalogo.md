@@ -1,6 +1,6 @@
 ---
 tipo: catálogo de serviços
-atualizado: 24/11/2026
+atualizado: 22/12/2026
 situacao: rascunho; o escopo completo de cada serviço será detalhado com os sócios
 ---
 
@@ -9,17 +9,39 @@ situacao: rascunho; o escopo completo de cada serviço será detalhado com os s�
 Para cada serviço: **público**, **inclui** (entregas), **não inclui** (o que não prometer) e **depende do cliente** (o que precisamos receber dele).
 Consulte antes de montar propostas e de abrir projetos.
 
-## Preços em uso (24/11/2026)
+## Preços em uso (tabela oficial de 22/12/2026)
 
-Definidos pelo Henrique em 24/11/2026: **já valem e devem ser usados** em propostas. Continuam na pauta com o Igor (preço de cada serviço e o que compõe cada pacote); se a decisão for diferente, esta tabela é atualizada.
+Definidos pelo Henrique em 15/12 e 22/12/2026. **Valem para todos os clientes** e substituem a tabela de 24/11. A planilha editável e o PDF de consulta ficam no Drive, em 10 Comercial › 13 Modelos de proposta e contrato (`tabela-precos-ativos` e `tabela-oficial-precos-ativos`, sempre a versão mais nova).
 
-| Oferta | Setup | Mensal |
+### Planos
+
+| Plano | O que inclui | Setup cheio | Desconto | Setup final | Mensal |
+|---|---|---|---|---|---|
+| **Bronze** | Google Meu Negócio (R$ 1.500) + Site (R$ 2.500) | R$ 4.000 | R$ 1.000 | **R$ 3.000** | **R$ 300** (10% do setup com desconto) |
+| **Silver** | Tráfego pago (R$ 2.000/mês) + 4 vídeos por mês (R$ 1.000/mês) | — | — | — | R$ 3.000 cheio, R$ 500 de desconto todo mês: **R$ 2.500** |
+| **Gold** | Cardápio digital (R$ 2.500) + Sistema de acompanhamento do pedido (R$ 2.500) + Dashboard de venda dos produtos (R$ 1.000) | R$ 6.000 | R$ 1.000 | **R$ 5.000** | **R$ 500** (10% do setup com desconto) |
+
+### Serviços avulsos
+
+| Serviço | Setup | Mensal |
 |---|---|---|
-| Google Meu Negócio | R$ 800 | R$ 350 |
-| Pacote (composição a confirmar com o Igor) | R$ 1.500 | *a confirmar* |
-| Pacote (composição a confirmar com o Igor) | R$ 3.000 | *a confirmar* |
+| Landing page | R$ 1.500 | R$ 150 (10% do setup) |
+| Google Meu Negócio | R$ 1.500 | R$ 150 (10% do setup) |
 
-Fonte: pesquisa de Operação padrão do Igor (`gestao/referencias/pesquisa-operacao-padrao-relatorio-v0.md`), que cita as reuniões de 08/10 e 23/11. Valor negociado de cada cliente: `clientes/indice.md` (não é tabela oficial).
+Landing page e site são produtos diferentes.
+
+### Combos
+
+Cada plano entra com o seu próprio desconto. **Ainda não existe desconto extra por combo** (em definição pelos sócios; não oferecer).
+
+| Combo | Setup final | Mensal final |
+|---|---|---|
+| Bronze + Silver + Gold | R$ 8.000 | R$ 3.300 |
+| Silver + Gold | R$ 5.000 | R$ 3.000 |
+| Bronze + Gold | R$ 8.000 | R$ 800 |
+| Bronze + Silver | R$ 3.000 | R$ 2.800 |
+
+Valor negociado de cada cliente: `clientes/indice.md` (não é tabela oficial e nunca vira preço padrão).
 
 ## Vale para todos os serviços
 
