@@ -11,37 +11,33 @@ Consulte antes de montar propostas e de abrir projetos.
 
 ## Preços em uso (tabela oficial de 22/12/2026)
 
-Definidos pelo Henrique em 15/12 e 22/12/2026. **Valem para todos os clientes** e substituem a tabela de 24/11. A planilha editável e o PDF de consulta ficam no Drive, em 10 Comercial › 13 Modelos de proposta e contrato (`tabela-precos-ativos` e `tabela-oficial-precos-ativos`, sempre a versão mais nova).
+Definidos pelo Henrique em 22/12/2026. **Valem para todos os clientes.** **Sem desconto**: o padrão de descontos ainda será definido pelos sócios. A planilha editável e o PDF de consulta ficam no Drive, em 10 Comercial › 13 Modelos de proposta e contrato (`tabela-oficial-precos-ativos`, sempre a versão mais nova).
 
-### Planos
+### Planos (podem ser somados)
 
-| Plano | O que inclui | Setup cheio | Desconto | Setup final | Mensal |
-|---|---|---|---|---|---|
-| **Bronze** | Google Meu Negócio (R$ 1.500) + Site (R$ 2.500) | R$ 4.000 | R$ 1.000 | **R$ 3.000** | **R$ 300** (10% do setup com desconto) |
-| **Silver** | Tráfego pago (R$ 2.000/mês) + 4 vídeos por mês (R$ 1.000/mês) | — | — | — | R$ 3.000 cheio, R$ 500 de desconto todo mês: **R$ 2.500** |
-| **Gold** | Cardápio digital (R$ 2.500) + Sistema de acompanhamento do pedido (R$ 2.500) + Dashboard de venda dos produtos (R$ 1.000) | R$ 6.000 | R$ 1.000 | **R$ 5.000** | **R$ 500** (10% do setup com desconto) |
+| Plano | O que inclui | Setup | Mensal |
+|---|---|---|---|
+| **Bronze A** | Google Meu Negócio + landing page | R$ 3.000 | R$ 300 |
+| **Bronze B** | Google Meu Negócio + site | R$ 4.000 | R$ 400 |
+| **Prata** | Tráfego pago + 4 vídeos por mês | — | R$ 3.000 |
+| **Ouro** | Automação comercial | R$ 5.000 | R$ 500 |
 
 ### Serviços avulsos
 
 | Serviço | Setup | Mensal |
 |---|---|---|
-| Landing page | R$ 1.500 | R$ 150 (10% do setup) |
-| Google Meu Negócio | R$ 1.500 | R$ 150 (10% do setup) |
+| Google Meu Negócio | R$ 1.500 | R$ 150 |
+| Landing page | R$ 1.500 | R$ 150 |
+| Site | R$ 2.500 | R$ 250 |
+| Tráfego pago | — | R$ 2.000 |
+| 4 vídeos por mês | — | R$ 1.000 |
+| Automação comercial | R$ 5.000 | R$ 500 |
 
-Landing page e site são produtos diferentes.
+Regra: mensal dos serviços com setup = 10% do setup. Landing page e site são produtos diferentes.
 
-### Combos
+**Não confundir com propostas sob medida.** A proposta do Privé Lounge (dezembro de 2026) tem serviços exclusivos (ranking interativo, cardápio digital, gestão de pedidos e painel de vendas) e valores negociados: **não é tabela oficial** e nunca vira preço padrão. Os arquivos dela ficam no Drive, 10 Comercial › 12 Propostas enviadas.
 
-Cada plano entra com o seu próprio desconto. **Ainda não existe desconto extra por combo** (em definição pelos sócios; não oferecer).
-
-| Combo | Setup final | Mensal final |
-|---|---|---|
-| Bronze + Silver + Gold | R$ 8.000 | R$ 3.300 |
-| Silver + Gold | R$ 5.000 | R$ 3.000 |
-| Bronze + Gold | R$ 8.000 | R$ 800 |
-| Bronze + Silver | R$ 3.000 | R$ 2.800 |
-
-Valor negociado de cada cliente: `clientes/indice.md` (não é tabela oficial e nunca vira preço padrão).
+Valor negociado de cada cliente: `clientes/indice.md` (não é tabela oficial).
 
 ## Vale para todos os serviços
 
